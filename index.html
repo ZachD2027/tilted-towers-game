@@ -1,17 +1,129 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html>
 <head>
-  <title>My Webpage</title>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="style.css">
+  <title>Adventure Game</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #222;
+      color: #eee;
+      padding: 20px;
+    }
+    #game {
+      max-width: 600px;
+      background: #333;
+      padding: 20px;
+      border-radius: 10px;
+    }
+    button {
+      margin: 8px 4px;
+      padding: 10px 18px;
+      border: none;
+      background: #555;
+      color: white;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+    button:hover {
+      background: #777;
+    }
+  </style>
 </head>
 
 <body>
-  <h1>Hello World</h1>
+  <div id="game">
+    <h2>Adventure Game</h2>
+    <div id="output"></div>
+    <div id="choices"></div>
+  </div>
 
+  <script>
+    // Utility to print text
+    function print(text) {
+      document.getElementById("output").innerHTML += "<p>" + text + "</p>";
+    }
 
+    // Utility to create buttons for choices
+    function setChoices(options) {
+      const area = document.getElementById("choices");
+      area.innerHTML = ""; // clear old buttons
 
+      options.forEach(opt => {
+        let btn = document.createElement("button");
+        btn.textContent = opt.label;
+        btn.onclick = opt.action;
+        area.appendChild(btn);
+      });
+    }
+
+    // GAME START
+    function startGame() {
+      document.getElementById("output").innerHTML = "";
+      print("Starting a new game...");
+      print("You are at the Park entrance in Tilted Towers.");
+
+      setChoices([
+        { label: "Go East (e)", action: goEast },
+        { label: "Go North (n)", action: goNorth }
+      ]);
+    }
+
+    // EAST PATH
+    function goEast() {
+      print("You are outside Townhouse.");
+      print("You can now go south (s) towards gas station.");
+
+      setChoices([
+        { label: "Yes", action: function() {
+            print("GAME OVER! Before you could get to Gas Station you get hit by a car and die on the spot.");
+            setRestart();
+        }},
+        { label: "No", action: function() {
+            print("GAME OVER! You got headshot sniped dork.");
+            setRestart();
+        }}
+      ]);
+    }
+
+    // NORTH PATH
+    function goNorth() {
+      print("You continue north and can now either go West or East.");
+
+      setChoices([
+        { label: "West (w)", action: function() {
+            print("GAME OVER! You arrived at Motel and died to a proximity mine.");
+            setRestart();
+        }},
+        { label: "East (e)", action: eastConstruction }
+      ]);
+    }
+
+    // EAST AFTER NORTH
+    function eastConstruction() {
+      print("You are outside of Construction Tower.");
+      print("You hear shots fired coming from inside.");
+
+      setChoices([
+        { label: "Go inside (yes)", action: function() {
+            print("GAME OVER! You die to a trap.");
+            setRestart();
+        }},
+        { label: "Flee (no)", action: function() {
+            print("You survive and go on to get a VICTORY ROYALE!!");
+            setRestart();
+        }}
+      ]);
+    }
+
+    // Restart button
+    function setRestart() {
+      setChoices([
+        { label: "Play Again", action: startGame }
+      ]);
+    }
+
+    // Start automatically
+    startGame();
+  </script>
 </body>
 </html>
